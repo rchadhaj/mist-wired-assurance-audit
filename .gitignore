@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.xlsx
+*.html
+.DS_Store
+venv/
+.venv/
+org_ids.txt
