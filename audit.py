@@ -1164,9 +1164,9 @@ def main():
                 data = get_template(session, base_url, org_id, tid)
                 name = data.get("name", tid[:8])
                 analyzed = analyze_port_usages(data.get("port_usages", {}))
-                # Protect RE check
+                # Protect RE check — must have enabled: true, not just a non-empty dict
                 protect_re = data.get("switch_mgmt", {}).get("protect_re", {})
-                has_protect_re = bool(protect_re) if isinstance(protect_re, dict) else False
+                has_protect_re = protect_re.get("enabled", False) if isinstance(protect_re, dict) else False
                 ac = sum(1 for p in analyzed if p["mode"] == "access")
                 at = sum(1 for p in analyzed if p["mode"] == "access" and p["stp_edge"])
                 sc = sum(1 for p in analyzed if p["mode"] == "access" and p["storm_control"])
